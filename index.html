@@ -12,7 +12,7 @@
 </head>
 <body>
 <h1>ROM and save converter</h1>
-<p>Everything runs in your browser. Nothing is uploaded.</p>
+<a href="https://turbowarp.org/1454253544">https://turbowarp.org/1454253544</a>
 <label for="rom">ROM (.gb or .gbc) → .txt (to import into the ROM list)</label>
 <input type="file" id="rom" accept=".gb,.gbc">
 <label for="sav">.sav → .txt (to import into the SRAM list)</label>
@@ -32,7 +32,6 @@ function download(data, name) {
 }
 const base = f => f.name.replace(/\.[^.]*$/, '');
 
-// One list item per 16 bytes, each byte written as 3 digits.
 document.getElementById('rom').onchange = async e => {
   const f = e.target.files[0];
   if (!f) return;
@@ -53,7 +52,6 @@ document.getElementById('sav').onchange = async e => {
   if (bytes.length < SIZE) {
     msg.textContent = `This file is ${bytes.length} bytes. A Pokémon save should be at least ${SIZE}.`;
   } else {
-    // Some emulators add clock data after the first 32 KB, so keep only the save RAM.
     download(Array.from(bytes.slice(0, SIZE)).join('\n'), base(f) + '.txt');
     msg.textContent = 'Converted to .txt.';
   }
@@ -74,5 +72,6 @@ document.getElementById('txt').onchange = async e => {
   e.target.value = '';
 };
 </script>
+<p>Click 'See Inside' and right click the ROM list after opening it to import your .txt file. The SRAM list contains your save data where you can import or export your sav.txt</p>
 </body>
 </html>
